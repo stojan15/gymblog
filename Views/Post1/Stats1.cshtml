@@ -1,0 +1,15 @@
+﻿<script>
+
+    var data = @Html.Raw(System.Web.Helpers.Json.Encode(Model));
+
+    new Chart(document.getElementById("chart"), {
+        type: 'bar',
+        data: {
+            labels: data.map(x => x.CreatedAt),
+            datasets: [{
+                label: 'Postovi',
+                data: data.map(x => x.Id)
+            }]
+        }
+    });
+</script>

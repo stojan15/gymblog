@@ -1,0 +1,33 @@
+﻿@model IEnumerable<gymblog1.Models.Post>
+
+<form method="get" action="@Url.Action("Index", "Post")">
+    <input type="text" name="search" placeholder="Pretraga..." />
+    <select name="sort">
+        <option value="">Datum</option>
+        <option value="comments">Komentari</option>
+        <option value="likes">Lajkovi</option>
+    </select>
+    <button type="submit">OK</button>
+</form>
+
+@foreach (var post in Model)
+{
+    <div style="background:#f4f4f4; margin:10px; padding:15px; border-radius:10px; border: 1px solid #ddd;">
+        <h3>@post.Title</h3>
+
+        @if (!string.IsNullOrEmpty(post.ImagePath))
+        {
+            <img src="@Url.Content(post.ImagePath)" width="200" />
+        }
+
+        <p>@post.Content</p>
+
+        <p>
+            ❤️ @(post.Likes != null ? post.Likes.Count : 0)
+            💬 @(post.Comments != null ? post.Comments.Count : 0)
+        </p>
+
+        <a href="@Url.Action("Like", "Post", new { id = post.Id })" class="btn btn-sm btn-info">Like</a>
+        <a href="@Url.Action("Details", "Post", new { id = post.Id })" class="btn btn-sm btn-default">Detalji</a>
+    </div>
+}
